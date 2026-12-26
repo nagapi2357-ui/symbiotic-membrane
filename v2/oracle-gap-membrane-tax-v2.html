@@ -60,7 +60,7 @@
 <p>When Λ &gt; 1, membrane capability outruns shared legibility. Higher bypass capacity k reduces G_lag monotonically in the simulation (§3.6).</p>
 
 <h3>2.2 The Connectivity Scaling Law and Its Derivation <span class="new-badge">v2</span></h3>
-<p>The connectivity scaling law c(d) is derived from the spectral efficiency of a d-regular graph — the fraction of maximum possible throughput that survives as local connectivity degree d rises (Balisimo, Zenodo 24042496). It can also be motivated geometrically: the ratio of the useful interior area of a regular d-gon inscribed in a unit circle to its boundary cost produces an expression of this form. As d → 2 (minimum connectivity), c(2) = 1 and the tax is 0%. As d → ∞ (dense mesh), c(d) → 0 and the tax diverges.</p>
+<p>The connectivity scaling law c(d) is derived from the spectral efficiency of a d-regular graph — the fraction of maximum possible throughput that survives as local connectivity degree d rises (Balisimo, Zenodo 24042496). A regular d-gon area-to-perimeter ratio is cos(π/d)/2, which is not c(d); that shortcut is not used. As d → 2 (minimum connectivity), c(2) = 1 and the tax is 0%. As d → ∞ (dense mesh), c(d) → 0 and the tax diverges.</p>
 <p><strong>Monotonicity (analytically proven):</strong> c′(d) &lt; 0 for all d ≥ 2. Both factors d/(2(d−1)) and sin(π/d) are strictly decreasing in d. Therefore the tax 1/c(d) − 1 is strictly increasing. This underpins the entire argument that naive decentralisation (raising d) monotonically increases maintenance overhead.</p>
 <p><strong>Menger (1927) and bypass capacity k:</strong> Menger's theorem states that for any source-target pair in a network, the maximum number of internally disjoint bypass paths k equals the minimum cut size. The parameter k in this paper is the Menger bypass capacity — the number of independent paths around any single gatekeeper. The connectivity scaling law c(d) governs the per-node tax; Menger's theorem governs the system-level bypass. These are complementary, not identical.</p>
 
@@ -107,7 +107,7 @@
 <div class="highlight">
 <strong>Exact switch derivation:</strong> The discrete indifference condition between d=2 and d=3 is:<br><br>
 c(2)·(1 − L·c(2)) = c(3)·(1 − L·c(3))<br><br>
-Solving with c(2)=1 and c(3)=0.6495: <strong>L_switch = 1/(c(2)+c(3)) = 1/1.6495 = 0.6062</strong>. Feeding this into the threat ramp gives θ_switch = 0.882 → <strong>t=258 predicted, t=258 simulated</strong> (up); <strong>t=342 predicted, t=342 simulated</strong> (down). The closed-form controller predicts its own simulation to the exact timestep.
+Solving with c(2)=1 and c(3)=0.6495: <strong>L_switch = 1/(c(2)+c(3)) = 1/1.6495 = 0.6062</strong>. Feeding this into the threat ramp gives θ_switch = 0.882 → <strong>t=258 predicted, t=258 simulated</strong> (up); <strong>t=342 predicted, t=342 simulated</strong> (down). The inv_d2 mode has its own indifference point, L_switch = 0.4927 → t=255/345, predicted and simulated. Both modes match to the timestep.
 </div>
 
 <table>
@@ -134,7 +134,7 @@ Solving with c(2)=1 and c(3)=0.6495: <strong>L_switch = 1/(c(2)+c(3)) = 1/1.6495
 <tr><td>inv_d2</td><td>1 − L·(2/d)²</td><td>0.1248</td><td>+21.50%</td><td>255→3, 345→2</td></tr>
 <tr><td>cd_linear</td><td>1 − L·c(d)</td><td>0.1060</td><td>+3.21%</td><td>258→3, 342→2</td></tr>
 <tr><td>cd_exp_k2</td><td>exp(−2·L·c(d))</td><td>0.0798</td><td>+0.93%</td><td>259→3, 341→2</td></tr>
-<tr><td>cd_threshold</td><td>1 − L (c &gt; 0.70 else 0)</td><td>0.1676</td><td>+63.15%</td><td>252→3, 348→2</td></tr>
+<tr><td>cd_threshold</td><td>1 if c ≤ 0.70, else 1 − L</td><td>0.1676</td><td>+63.15%</td><td>252→3, 348→2</td></tr>
 </tbody>
 </table>
 <p>All four models produce the same 2→3→2 recalibration with similar timing. The adaptive advantage ranges from +0.93% (exponential, the most conservative) to +63% (threshold, the most aggressive). The qualitative result — adaptive beats static d=2 — is structural, not an artefact of the linear form.</p>
@@ -145,28 +145,28 @@ Solving with c(2)=1 and c(3)=0.6495: <strong>L_switch = 1/(c(2)+c(3)) = 1/1.6495
 <thead><tr><th>Weight vector (Y, D, G, tax)</th><th>Symbiotic J</th><th>Wins?</th></tr></thead>
 <tbody>
 <tr><td>Equal (0.25, 0.25, 0.25, 0.25)</td><td>0.511</td><td>✓</td></tr>
-<tr><td>No tax (1/3, 1/3, 1/3, 0)</td><td>—</td><td>✓</td></tr>
-<tr><td>Output + diversity only (0.5, 0.5, 0, 0)</td><td>—</td><td>✓</td></tr>
-<tr><td>Tax-heavy (0.2, 0.2, 0.2, 0.4)</td><td>—</td><td>✓</td></tr>
-<tr><td>Lag-heavy (0.2, 0.2, 0.4, 0.2)</td><td>—</td><td>✓</td></tr>
-<tr><td>Output only (1, 0, 0, 0)</td><td>—</td><td>✓</td></tr>
-<tr><td>Normalised G_lag: exp(−G/G_max)</td><td>—</td><td>✓</td></tr>
+<tr><td>No tax (1/3, 1/3, 1/3, 0)</td><td>0.408</td><td>✓</td></tr>
+<tr><td>Output + diversity only (0.5, 0.5, 0, 0)</td><td>0.266</td><td>✓</td></tr>
+<tr><td>Tax-heavy (0.2, 0.2, 0.2, 0.4)</td><td>0.584</td><td>✓</td></tr>
+<tr><td>Lag-heavy (0.2, 0.2, 0.4, 0.2)</td><td>0.580</td><td>✓</td></tr>
+<tr><td>Output only (1, 0, 0, 0)</td><td>0.257</td><td>✓</td></tr>
+<tr><td>Normalised G_lag: exp(−G/G_max)</td><td>0.513</td><td>✓</td></tr>
 </tbody>
 </table>
 <p>The regime ranking (symbiotic &gt; flat mesh &gt; decoupled &gt; single oracle) is invariant to arbitrary changes in J exponent weights. The symbiotic advantage is not an artefact of the 0.25 normalisation.</p>
 
 <h4>C. J Factor Decomposition</h4>
-<p>Showing which factors drive each regime's J score:</p>
+<p>Raw tail means from robustness_v2.json, not the 0.25-powered factors inside J.</p>
 <table>
-<thead><tr><th>Regime</th><th>Throughput factor</th><th>Diversity factor</th><th>Lag factor</th><th>Tax factor</th><th>J</th></tr></thead>
+<thead><tr><th>Regime</th><th>Y/(1+g)</th><th>D/N</th><th>exp(−G)</th><th>c(d)</th><th>J</th></tr></thead>
 <tbody>
-<tr><td>Single oracle</td><td>0.247</td><td>0.313</td><td>0.419</td><td>1.000</td><td>0.120</td></tr>
-<tr><td>Decoupled</td><td>0.179</td><td>0.313</td><td>0.855</td><td>0.802</td><td>0.136</td></tr>
-<tr><td>Flat mesh</td><td>0.372</td><td>0.550</td><td>0.800</td><td>0.319</td><td>0.224</td></tr>
-<tr><td><strong>Symbiotic</strong></td><td><strong>0.747</strong></td><td><strong>0.265</strong></td><td><strong>0.973</strong></td><td><strong>1.000</strong></td><td><strong>0.511</strong></td></tr>
+<tr><td>Single oracle</td><td>0.0156</td><td>0.0313</td><td>0.4188</td><td>1.0000</td><td>0.120</td></tr>
+<tr><td>Decoupled</td><td>0.0178</td><td>0.0313</td><td>0.8547</td><td>0.6495</td><td>0.136</td></tr>
+<tr><td>Flat mesh</td><td>0.0554</td><td>0.5495</td><td>0.8000</td><td>0.1040</td><td>0.224</td></tr>
+<tr><td><strong>Symbiotic</strong></td><td><strong>0.2494</strong></td><td><strong>0.2660</strong></td><td><strong>0.9727</strong></td><td><strong>1.0000</strong></td><td><strong>0.511</strong></td></tr>
 </tbody>
 </table>
-<p>Symbiotic wins primarily on throughput (0.747) and near-zero lag (0.973), while maintaining the tax advantage (c(d=2)=1). The flat mesh's high diversity (0.550) and low tax are overwhelmed by its near-zero throughput. G_lag matters at the margin, not as the binding term.</p>
+<p>Symbiotic wins on throughput (0.249) and near-zero lag (0.973), with c(d=2)=1. The flat mesh's diversity (0.550) is overwhelmed by low throughput (0.055) and high tax (c(16)=0.104, +861%). G_lag matters at the margin, not as the binding term.</p>
 
 <h4>D. G_lag(k) Monotone Decline</h4>
 <p>G_lag declines monotonically with k at d=2, confirming that higher bypass capacity closes the cognitive lag (all at d=2, α=0.6):</p>
@@ -184,18 +184,26 @@ Solving with c(2)=1 and c(3)=0.6495: <strong>L_switch = 1/(c(2)+c(3)) = 1/1.6495
 <p>The Oracle Gap is not decorative — k directly closes it. This validates the structural claim that more bypass paths both reduce opacity and increase viability.</p>
 
 <h4>E. Controller Misspecification and Sensor Noise</h4>
-<p><strong>Theta bias:</strong> The controller must underestimate the threat intensity by more than <strong>11.82%</strong> to never switch (the adaptive policy then equals fixed d=2 — zero downside). With −10% bias, it still switches and beats d=2 by +3.19%.</p>
-<p><strong>Sensor noise (100 trials per σ):</strong></p>
+<p><strong>Theta bias:</strong> Underestimation of more than <strong>11.82%</strong> means the controller never switches. It then ties fixed d=2 (Y_shock = 0.1027, 0.00%). That is a fallback, not a loss. At −10% bias it still switches (259→3, 341→2) and beats d=2 by <strong>+3.20%</strong>.</p>
 <table>
-<thead><tr><th>Noise σ</th><th>Win rate vs d=2</th><th>Mean improvement</th></tr></thead>
+<thead><tr><th>Bias</th><th>Y_shock</th><th>vs d=2</th><th>Switches</th></tr></thead>
 <tbody>
-<tr><td>0.05</td><td>100%</td><td>+3.17%</td></tr>
-<tr><td>0.10</td><td>100%</td><td>+2.82%</td></tr>
-<tr><td>0.15</td><td>100%</td><td>+2.49%</td></tr>
-<tr><td>0.20</td><td>100%</td><td>+2.27%</td></tr>
+<tr><td>−20%</td><td>0.1027</td><td>0.00% (tie)</td><td>none</td></tr>
+<tr><td>−15%</td><td>0.1027</td><td>0.00% (tie)</td><td>none</td></tr>
+<tr><td>−10%</td><td>0.1060</td><td>+3.20%</td><td>259→3, 341→2</td></tr>
 </tbody>
 </table>
-<p>Even with 20% sensor noise the adaptive controller wins 100% of trials. The improvement shrinks under noise but remains positive.</p>
+<p><strong>Sensor noise (100 trials per σ):</strong></p>
+<table>
+<thead><tr><th>Noise σ</th><th>Win rate</th><th>Mean</th><th>Minimum Y_shock</th></tr></thead>
+<tbody>
+<tr><td>0.05</td><td>100%</td><td>+3.17%</td><td>0.1059</td></tr>
+<tr><td>0.10</td><td>100%</td><td>+2.82%</td><td>0.1053</td></tr>
+<tr><td>0.15</td><td>100%</td><td>+2.49%</td><td>0.1049</td></tr>
+<tr><td>0.20</td><td>100%</td><td>+2.27%</td><td>0.1046</td></tr>
+</tbody>
+</table>
+<p>Every trial at 20% noise still beats fixed d=2 (minimum 0.1046 > 0.1027). The improvement shrinks, but it does not reverse.</p>
 
 <h2>4. Discussion</h2>
 <p>The simulation confirms the historical trajectory from the Drilled Stone essay numerically:</p>
@@ -217,15 +225,16 @@ Solving with c(2)=1 and c(3)=0.6495: <strong>L_switch = 1/(c(2)+c(3)) = 1/1.6495
 <p>Remaining limitations: β (selection sharpness) and θ_half are fixed, not derived from c(d). The (d, k, α) viability surface is swept at fixed α=0.6; a full (d, k, α) map would clarify the corridor boundaries. The model is a structural toy for qualitative reasoning, now with validated ordering and an exact controller prediction.</p>
 
 <h2>5. Conclusion</h2>
-<p>Version 2 adds five structural additions:</p>
+<p>Version 2 adds six structural results:</p>
 <ol>
-<li>The <strong>exact switch prediction</strong> — L_switch = 1/(c(2)+c(3)) = 0.6062 → t=258 predicted, t=258 simulated. The formula predicts its own simulation to the timestep.</li>
+<li>The <strong>exact switch prediction</strong> — cd mode: L_switch = 0.6062 → t=258/342, predicted and simulated. inv_d2 mode: L_switch = 0.4927 → t=255/345, predicted and simulated.</li>
 <li>The <strong>clip-inactive note</strong> — the max(0,·) safeguard never activates; no kink artefact.</li>
 <li><strong>Four survival models</strong> — all show adaptive beats static; qualitative result is structural.</li>
 <li><strong>J rank invariance</strong> across seven weight configurations — symbiotic wins all seven.</li>
-<li><strong>G_lag(k) monotone decline</strong> — k directly closes cognitive lag; Oracle Gap is mechanistic, not decorative.</li>
+<li><strong>G_lag(k) monotone decline</strong> — bypass capacity k closes cognitive lag. That is Menger, not c(d).</li>
+<li><strong>Split roles, one corridor</strong> — c(d) governs tax and threat response; k governs lag closure. They are complementary. The corridor is small d, high k, sustained α.</li>
 </ol>
-<p>The drilled stone, the apkallu bucket, the planetary water cycle, and the silicon attention mechanism are successive instances of the same operation. This model shows numerically why the symbiotic corridor — small d, high k, sustained α — is the stable attractor. The same c(d) formula governs cost, threat response, and cognitive lag closure. That is the unification.</p>
+<p>The drilled stone, the apkallu bucket, the planetary water cycle, and the silicon attention mechanism are successive instances of the same operation. This model shows numerically why the symbiotic corridor is the stable attractor.</p>
 
 <h2>References</h2>
 <ul>
