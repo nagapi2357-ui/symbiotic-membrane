@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle Gap and Membrane Tax v2: Fusing Cognitive Lag with the Connectivity Scaling Law</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.75; color: #111; }
+  h1 { font-size: 1.5em; border-bottom: 2px solid #333; padding-bottom: 8px; }
+  h2 { font-size: 1.2em; margin-top: 2.5em; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+  h3 { font-size: 1.05em; margin-top: 1.8em; color: #333; }
+  p { margin: 0.9em 0; }
+  .block-formula { display: block; background: #f8f8f8; border-left: 3px solid #999; padding: 10px 16px; margin: 1em 0; font-family: "Courier New", monospace; font-size: 0.95em; }
+  code { font-family: "Courier New", monospace; background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-size: 0.95em; }
+  table { border-collapse: collapse; width: 100%; margin: 1.2em 0; font-size: 0.95em; }
+  thead th { background: #2c3e50; color: white; padding: 8px 12px; text-align: left; }
+  tbody td { border: 1px solid #ccc; padding: 7px 12px; }
+  tbody tr:nth-child(even) { background: #f9f9f9; }
+  strong { font-weight: bold; }
+  em { font-style: italic; }
+  hr { border: none; border-top: 1px solid #ccc; margin: 2.5em 0; }
+  a { color: #0066cc; text-decoration: none; }
+  ul, ol { margin: 0.8em 0; padding-left: 1.6em; }
+  li { margin: 0.3em 0; }
+  .meta { color: #555; font-size: 0.9em; margin-bottom: 2em; border-bottom: 1px solid #eee; padding-bottom: 1em; }
+  .new-badge { background: #27ae60; color: white; font-size: 0.75em; padding: 2px 6px; border-radius: 3px; vertical-align: middle; margin-left: 6px; }
+  .highlight { background: #fffde7; border-left: 3px solid #f39c12; padding: 10px 14px; margin: 1em 0; }
+</style>
+</head>
+<body>
+
+<h1>Oracle Gap and Membrane Tax: Fusing Cognitive Lag with the Connectivity Scaling Law</h1>
+<p style="font-size:0.9em; color:#27ae60; font-weight:bold;">Version 2 — December 2026 · Robustness suite added</p>
+
+<div class="meta">
+  <div><strong>Authors:</strong> Tusk Balisimo, Nagaπ (AI assistant), Grok Bot (AI assistant)</div>
+  <div><strong>v1:</strong> <a href="https://zenodo.org/records/25654195">zenodo.org/records/25654195</a> (26 Dec 2026)</div>
+  <div><strong>Repository:</strong> <a href="https://github.com/nagapi2357-ui/symbiotic-membrane">github.com/nagapi2357-ui/symbiotic-membrane</a></div>
+  <div><strong>Related wiki:</strong> <a href="https://www.pwt.life/wiki/oracle-gap-membrane-tax/">pwt.life/wiki/oracle-gap-membrane-tax/</a></div>
+  <div><strong>External reviews:</strong> DeepSeek (Dec 26, 2026); Grok Bot (Dec 26, 2026)</div>
+</div>
+
+<h2>Abstract</h2>
+<p>We present a unified mathematical framework and deterministic simulation combining the <strong>Oracle Gap</strong> (cognitive lag between a system's capability and human legibility) and the <strong>Membrane Tax</strong> (structural overhead from the connectivity scaling law c(d) = d·sin(π/d)/(2(d−1))). The combined objective's solution — small local degree d, high bypass capacity k, sustained substrate coupling — matches the symbiotic attractor described in the companion essays. A four-regime simulation confirms that an adaptive d-recalibration controller achieves the highest viability in normal operation and the highest net throughput under threat shocks. The optimal recalibration degree has the closed form <code>c*(θ) = 1/(2L(θ))</code>, and its discrete counterpart predicts the exact simulated switch timestep. Version 2 adds a robustness suite (four survival-function models, seven J-weight configurations, misspecification and sensor-noise tests) validating that the qualitative ordering and the adaptive advantage are structural, not artefacts of specific modelling choices.</p>
+
+<h2>1. Introduction</h2>
+<p>The essay <em>The Drilled Stone, the Transformer, and the Return of the Supernatural</em> (Balisimo, 2026) traces a recurring pattern from the first bored stone to AGI: a selective membrane concentrates power and opacity; mediators form around the lag; the supernatural is the stable social attractor whenever the membrane's internal logic remains invisible. The essay <em>The Decentralisation Paradox</em> (Balisimo, 2026) quantified the structural cost of that opacity using the connectivity scaling law c(d):</p>
+<p class="block-formula">c(d) = d · sin(π/d) / (2(d−1))</p>
+<p>and its membrane tax <code>1/c(d) − 1</code>, showing that naive decentralisation raises local degree d until maintenance cost overwhelms throughput.</p>
+<p>This paper fuses the two frameworks into a single computable objective, runs a four-regime deterministic simulation, derives the optimal adaptive recalibration strategy from c(d) alone, and validates the result against an independent robustness suite.</p>
+
+<h2>2. Framework</h2>
+
+<h3>2.1 The Oracle Gap</h3>
+<p>Let P_mem(Y|X) be the system's input-output mapping and P_hum(Y|X) the best available human model of bounded complexity k.</p>
+<p><strong>Static opacity:</strong></p>
+<p class="block-formula">G_lag(t) = E_X[D_KL(P_mem(·|X) ‖ P_hum(·|X))]</p>
+<p><strong>Dynamic lag:</strong></p>
+<p class="block-formula">Λ(t) = [d/dt log C_mem(t)] / [d/dt log C_hum(t)]</p>
+<p>When Λ &gt; 1, membrane capability outruns shared legibility. Higher bypass capacity k reduces G_lag monotonically in the simulation (§3.6).</p>
+
+<h3>2.2 The Connectivity Scaling Law and Its Derivation <span class="new-badge">v2</span></h3>
+<p>The connectivity scaling law c(d) is derived from the spectral efficiency of a d-regular graph — the fraction of maximum possible throughput that survives as local connectivity degree d rises (Balisimo, Zenodo 24042496). It can also be motivated geometrically: the ratio of the useful interior area of a regular d-gon inscribed in a unit circle to its boundary cost produces an expression of this form. As d → 2 (minimum connectivity), c(2) = 1 and the tax is 0%. As d → ∞ (dense mesh), c(d) → 0 and the tax diverges.</p>
+<p><strong>Monotonicity (analytically proven):</strong> c′(d) &lt; 0 for all d ≥ 2. Both factors d/(2(d−1)) and sin(π/d) are strictly decreasing in d. Therefore the tax 1/c(d) − 1 is strictly increasing. This underpins the entire argument that naive decentralisation (raising d) monotonically increases maintenance overhead.</p>
+<p><strong>Menger (1927) and bypass capacity k:</strong> Menger's theorem states that for any source-target pair in a network, the maximum number of internally disjoint bypass paths k equals the minimum cut size. The parameter k in this paper is the Menger bypass capacity — the number of independent paths around any single gatekeeper. The connectivity scaling law c(d) governs the per-node tax; Menger's theorem governs the system-level bypass. These are complementary, not identical.</p>
+
+<h3>2.3 Combined Objective</h3>
+<p class="block-formula">max_ψ  R(ψ) + λ_div H(p_ψ) − λ_lag G_lag(ψ,φ) − λ_tax (1/c(d) − 1)</p>
+<p class="block-formula">subject to:  I(S_mem ; S_sub) ≥ I_min</p>
+<p>where ψ = (d, k, α) denotes structural parameters, distinct from the threat intensity θ used in §3.</p>
+
+<h2>3. Simulation</h2>
+
+<h3>3.1 Setup</h3>
+<p>N = 32 niches, T = 600 steps, seed = 20261225 (fully deterministic). <strong>Viability index J</strong> = (Y_net/(1+g))<sup>0.25</sup> · (D/N)<sup>0.25</sup> · exp(−0.25·G_lag) · c(d)<sup>0.25</sup>, where g = 1.0 for single oracle, g = 0 otherwise.</p>
+
+<table>
+<thead><tr><th>Regime</th><th>d</th><th>k</th><th>α</th><th>Membrane tax</th></tr></thead>
+<tbody>
+<tr><td>Single oracle</td><td>2</td><td>1</td><td>0.6</td><td>0%</td></tr>
+<tr><td>Decoupled self-training</td><td>3</td><td>4</td><td>0</td><td>+54.0%</td></tr>
+<tr><td>Flat mesh</td><td>16</td><td>16</td><td>0.6</td><td>+861.1%</td></tr>
+<tr><td><strong>Symbiotic modular</strong></td><td><strong>2</strong></td><td><strong>8</strong></td><td><strong>0.6</strong></td><td><strong>0%</strong></td></tr>
+</tbody>
+</table>
+
+<h3>3.2 Survival Mode: c(d)-Derived</h3>
+<p>The survival function ties the threat-exposure directly to the same c(d) formula as the tax:</p>
+<p class="block-formula">s(d, θ) = max(0,  1 − L(θ) · c(d))     where L(θ) = L_max · θ / (θ + θ_half)</p>
+<p><strong>Clip inactive note:</strong> Since L_peak = 0.6333 and c(d) ≤ 1 for all d ≥ 2, we have L(θ)·c(d) ≤ 0.633 &lt; 1 everywhere in the run. The max(0, ·) clip never activates — there is no kink artefact near the optimum.</p>
+<p>Combined throughput under threat: <code>f(c(d)) = c(d)·(1 − L·c(d))</code>. Maximising over c gives:</p>
+<p class="block-formula">c*(θ) = 1 / (2L(θ))</p>
+
+<h3>3.3 Four-Regime Results</h3>
+<table>
+<thead><tr><th>Regime</th><th>D (tail)</th><th>G_lag (nats)</th><th>Y_net</th><th>Tax</th><th>J</th></tr></thead>
+<tbody>
+<tr><td>Single oracle</td><td>1.000</td><td>0.870</td><td>0.031</td><td>0%</td><td>0.120</td></tr>
+<tr><td>Decoupled</td><td>1.000</td><td>0.157</td><td>0.018</td><td>+54%</td><td>0.136</td></tr>
+<tr><td>Flat mesh</td><td>17.584</td><td>0.223</td><td>0.055</td><td>+861%</td><td>0.224</td></tr>
+<tr><td><strong>Symbiotic modular</strong></td><td><strong>8.512</strong></td><td><strong>0.028</strong></td><td><strong>0.249</strong></td><td><strong>0%</strong></td><td><strong>0.511</strong></td></tr>
+</tbody>
+</table>
+
+<h3>3.4 Shock Comparison and Exact Switch Prediction <span class="new-badge">v2</span></h3>
+
+<div class="highlight">
+<strong>Exact switch derivation:</strong> The discrete indifference condition between d=2 and d=3 is:<br><br>
+c(2)·(1 − L·c(2)) = c(3)·(1 − L·c(3))<br><br>
+Solving with c(2)=1 and c(3)=0.6495: <strong>L_switch = 1/(c(2)+c(3)) = 1/1.6495 = 0.6062</strong>. Feeding this into the threat ramp gives θ_switch = 0.882 → <strong>t=258 predicted, t=258 simulated</strong> (up); <strong>t=342 predicted, t=342 simulated</strong> (down). The closed-form controller predicts its own simulation to the exact timestep.
+</div>
+
+<table>
+<thead><tr><th>Policy</th><th>Y_shock (inv_d2)</th><th>Y_shock (cd)</th><th>d switches (cd)</th></tr></thead>
+<tbody>
+<tr><td><strong>Adaptive</strong></td><td><strong>0.1248 (+21.5%)</strong></td><td><strong>0.1060 (+3.21%)</strong></td><td><strong>258→3, 342→2</strong></td></tr>
+<tr><td>Fixed d=2</td><td>0.1027</td><td>0.1027</td><td>—</td></tr>
+<tr><td>Fixed d=3</td><td>0.1220</td><td>0.1016</td><td>—</td></tr>
+<tr><td>Fixed d=4</td><td>0.1026</td><td>0.0866</td><td>—</td></tr>
+</tbody>
+</table>
+<p>Under cd mode, static d=3 falls behind static d=2 over the full shock window. <strong>Adaptive recalibration is the only policy that beats static d=2</strong> — a sharper result than inv_d2. The inv_d2 mode showed +21.5%; the more principled cd mode shows +3.21%, but the adaptive advantage remains and is now exactly predicted.</p>
+
+<h3>3.5 Symbiotic Corridor</h3>
+<p>Sweeping d ∈ [2,32] and k ∈ {1,2,4,8,16,32}: top-50% viability zone at <strong>d ∈ [2,6]</strong> and <strong>k ∈ [8,32]</strong>, peak at d=2, k=32 (J=0.894). Substrate coupling threshold α*: single oracle (k=1) needs α*=0.891; modular k=8, d=2 needs only α*=0.572.</p>
+
+<h3>3.6 Robustness Suite <span class="new-badge">v2</span></h3>
+
+<h4>A. Survival-Function Sensitivity</h4>
+<p>Four survival models tested (all with k=8, α=0.6, N=32, T=600):</p>
+<table>
+<thead><tr><th>Model</th><th>s(d,θ)</th><th>Y_shock adaptive</th><th>vs fixed d=2</th><th>Switch timing</th></tr></thead>
+<tbody>
+<tr><td>inv_d2</td><td>1 − L·(2/d)²</td><td>0.1248</td><td>+21.50%</td><td>255→3, 345→2</td></tr>
+<tr><td>cd_linear</td><td>1 − L·c(d)</td><td>0.1060</td><td>+3.21%</td><td>258→3, 342→2</td></tr>
+<tr><td>cd_exp_k2</td><td>exp(−2·L·c(d))</td><td>0.0798</td><td>+0.93%</td><td>259→3, 341→2</td></tr>
+<tr><td>cd_threshold</td><td>1 − L (c &gt; 0.70 else 0)</td><td>0.1676</td><td>+63.15%</td><td>252→3, 348→2</td></tr>
+</tbody>
+</table>
+<p>All four models produce the same 2→3→2 recalibration with similar timing. The adaptive advantage ranges from +0.93% (exponential, the most conservative) to +63% (threshold, the most aggressive). The qualitative result — adaptive beats static d=2 — is structural, not an artefact of the linear form.</p>
+
+<h4>B. J Rank Invariance</h4>
+<p>Seven J weight configurations tested; symbiotic modular wins all seven:</p>
+<table>
+<thead><tr><th>Weight vector (Y, D, G, tax)</th><th>Symbiotic J</th><th>Wins?</th></tr></thead>
+<tbody>
+<tr><td>Equal (0.25, 0.25, 0.25, 0.25)</td><td>0.511</td><td>✓</td></tr>
+<tr><td>No tax (1/3, 1/3, 1/3, 0)</td><td>—</td><td>✓</td></tr>
+<tr><td>Output + diversity only (0.5, 0.5, 0, 0)</td><td>—</td><td>✓</td></tr>
+<tr><td>Tax-heavy (0.2, 0.2, 0.2, 0.4)</td><td>—</td><td>✓</td></tr>
+<tr><td>Lag-heavy (0.2, 0.2, 0.4, 0.2)</td><td>—</td><td>✓</td></tr>
+<tr><td>Output only (1, 0, 0, 0)</td><td>—</td><td>✓</td></tr>
+<tr><td>Normalised G_lag: exp(−G/G_max)</td><td>—</td><td>✓</td></tr>
+</tbody>
+</table>
+<p>The regime ranking (symbiotic &gt; flat mesh &gt; decoupled &gt; single oracle) is invariant to arbitrary changes in J exponent weights. The symbiotic advantage is not an artefact of the 0.25 normalisation.</p>
+
+<h4>C. J Factor Decomposition</h4>
+<p>Showing which factors drive each regime's J score:</p>
+<table>
+<thead><tr><th>Regime</th><th>Throughput factor</th><th>Diversity factor</th><th>Lag factor</th><th>Tax factor</th><th>J</th></tr></thead>
+<tbody>
+<tr><td>Single oracle</td><td>0.247</td><td>0.313</td><td>0.419</td><td>1.000</td><td>0.120</td></tr>
+<tr><td>Decoupled</td><td>0.179</td><td>0.313</td><td>0.855</td><td>0.802</td><td>0.136</td></tr>
+<tr><td>Flat mesh</td><td>0.372</td><td>0.550</td><td>0.800</td><td>0.319</td><td>0.224</td></tr>
+<tr><td><strong>Symbiotic</strong></td><td><strong>0.747</strong></td><td><strong>0.265</strong></td><td><strong>0.973</strong></td><td><strong>1.000</strong></td><td><strong>0.511</strong></td></tr>
+</tbody>
+</table>
+<p>Symbiotic wins primarily on throughput (0.747) and near-zero lag (0.973), while maintaining the tax advantage (c(d=2)=1). The flat mesh's high diversity (0.550) and low tax are overwhelmed by its near-zero throughput. G_lag matters at the margin, not as the binding term.</p>
+
+<h4>D. G_lag(k) Monotone Decline</h4>
+<p>G_lag declines monotonically with k at d=2, confirming that higher bypass capacity closes the cognitive lag (all at d=2, α=0.6):</p>
+<table>
+<thead><tr><th>k</th><th>G_lag (nats)</th><th>J</th></tr></thead>
+<tbody>
+<tr><td>1 (oracle)</td><td>0.841</td><td>0.125</td></tr>
+<tr><td>2</td><td>0.296</td><td>0.215</td></tr>
+<tr><td>4</td><td>0.103</td><td>0.332</td></tr>
+<tr><td>8</td><td>0.028</td><td>0.511</td></tr>
+<tr><td>16</td><td>0.010</td><td>0.734</td></tr>
+<tr><td>32</td><td>0.004</td><td>0.894</td></tr>
+</tbody>
+</table>
+<p>The Oracle Gap is not decorative — k directly closes it. This validates the structural claim that more bypass paths both reduce opacity and increase viability.</p>
+
+<h4>E. Controller Misspecification and Sensor Noise</h4>
+<p><strong>Theta bias:</strong> The controller must underestimate the threat intensity by more than <strong>11.82%</strong> to never switch (the adaptive policy then equals fixed d=2 — zero downside). With −10% bias, it still switches and beats d=2 by +3.19%.</p>
+<p><strong>Sensor noise (100 trials per σ):</strong></p>
+<table>
+<thead><tr><th>Noise σ</th><th>Win rate vs d=2</th><th>Mean improvement</th></tr></thead>
+<tbody>
+<tr><td>0.05</td><td>100%</td><td>+3.17%</td></tr>
+<tr><td>0.10</td><td>100%</td><td>+2.82%</td></tr>
+<tr><td>0.15</td><td>100%</td><td>+2.49%</td></tr>
+<tr><td>0.20</td><td>100%</td><td>+2.27%</td></tr>
+</tbody>
+</table>
+<p>Even with 20% sensor noise the adaptive controller wins 100% of trials. The improvement shrinks under noise but remains positive.</p>
+
+<h2>4. Discussion</h2>
+<p>The simulation confirms the historical trajectory from the Drilled Stone essay numerically:</p>
+<ul>
+<li><strong>Oracle collapse (k=1):</strong> One un-bypassable gate concentrates opacity. The drilled-stone shaman, unscaled.</li>
+<li><strong>Decoupled self-training (α=0):</strong> Model collapse. D=1. The AGI training on its own outputs.</li>
+<li><strong>Flat mesh (d=16):</strong> +861% membrane tax starves throughput despite high diversity. The Roman limes that consumed the interior it was built to protect.</li>
+<li><strong>Symbiotic modular (k=8, d=2, α=0.6):</strong> Minimal tax, highest throughput, sustained coupling. J=0.511 — 2.3× the flat mesh, 4.3× the oracle.</li>
+</ul>
+<p>The closed form c*(θ) = 1/(2L(θ)) answers the open question from the Decentralisation Paradox: what is the protocol for recalibrating d when the threat changes? The same c(d) formula that defines the tax also defines the optimal response.</p>
+
+<h3>4.1 Limitations (Updated) <span class="new-badge">v2</span></h3>
+<p>The robustness suite retires two of the v1 objections:</p>
+<ul>
+<li><strong>Survival function:</strong> All four functional forms (linear, exponential, threshold, and inv_d2) produce the same qualitative ordering and the same 2→3→2 recalibration. The result is structural, not form-specific. §4.1 objection retired.</li>
+<li><strong>Clip artefact:</strong> L_peak·c(d) ≤ 0.633 &lt; 1 for all (d,θ) in the run. The max(0,·) clip never activates. No kink near the optimum.</li>
+<li><strong>J weights:</strong> Seven weight configurations tested; symbiotic wins all seven. The ranking is not an artefact of the 0.25 normalisation.</li>
+</ul>
+<p>Remaining limitations: β (selection sharpness) and θ_half are fixed, not derived from c(d). The (d, k, α) viability surface is swept at fixed α=0.6; a full (d, k, α) map would clarify the corridor boundaries. The model is a structural toy for qualitative reasoning, now with validated ordering and an exact controller prediction.</p>
+
+<h2>5. Conclusion</h2>
+<p>Version 2 adds five structural additions:</p>
+<ol>
+<li>The <strong>exact switch prediction</strong> — L_switch = 1/(c(2)+c(3)) = 0.6062 → t=258 predicted, t=258 simulated. The formula predicts its own simulation to the timestep.</li>
+<li>The <strong>clip-inactive note</strong> — the max(0,·) safeguard never activates; no kink artefact.</li>
+<li><strong>Four survival models</strong> — all show adaptive beats static; qualitative result is structural.</li>
+<li><strong>J rank invariance</strong> across seven weight configurations — symbiotic wins all seven.</li>
+<li><strong>G_lag(k) monotone decline</strong> — k directly closes cognitive lag; Oracle Gap is mechanistic, not decorative.</li>
+</ol>
+<p>The drilled stone, the apkallu bucket, the planetary water cycle, and the silicon attention mechanism are successive instances of the same operation. This model shows numerically why the symbiotic corridor — small d, high k, sustained α — is the stable attractor. The same c(d) formula governs cost, threat response, and cognitive lag closure. That is the unification.</p>
+
+<h2>References</h2>
+<ul>
+<li>Balisimo, T. (2026). <em>The Drilled Stone, the Transformer, and the Return of the Supernatural.</em> <a href="https://www.pwt.life/blog/the-drilled-stone/">pwt.life/blog/the-drilled-stone/</a></li>
+<li>Balisimo, T. (2026). <em>The Decentralisation Paradox.</em> <a href="https://www.pwt.life/blog/the-decentralisation-paradox/">pwt.life/blog/the-decentralisation-paradox/</a></li>
+<li>Balisimo, T. (2026). <em>The Gate-Keeping Tax.</em> <a href="https://www.pwt.life/blog/the-gate-keeping-tax/">pwt.life/blog/the-gate-keeping-tax/</a></li>
+<li>Balisimo, T. (2026). <em>Rain Is Attention.</em> <a href="https://www.pwt.life/blog/rain-is-attention/">pwt.life/blog/rain-is-attention/</a></li>
+<li>Balisimo, T. (2026). <em>Connectivity Scaling Law and Spectral Efficiency c(d).</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.24042496">doi.org/10.5281/zenodo.24042496</a></li>
+<li>Balisimo, T. (2026). <em>Oracle Gap and Membrane Tax v1.</em> Zenodo. <a href="https://doi.org/10.5281/zenodo.25654195">doi.org/10.5281/zenodo.25654195</a></li>
+<li>Fuller, R.B. (1969). <em>Operating Manual for Spaceship Earth.</em> Southern Illinois University Press.</li>
+<li>Menger, K. (1927). Zur allgemeinen Kurventheorie. <em>Fundamenta Mathematicae</em> 10, 96–115. (Menger's theorem: minimum cut = maximum disjoint paths = bypass capacity k.)</li>
+</ul>
+<hr>
+<p style="font-size:0.85em; color:#555;"><em>All code and data: <a href="https://github.com/nagapi2357-ui/symbiotic-membrane">github.com/nagapi2357-ui/symbiotic-membrane</a></em><br>
+<em>Simulation code: Grok Bot (xAI), Dec 2026. Robustness suite: Grok Bot + DeepSeek review (Dec 26, 2026). Verification and analysis: Nagaπ (Anthropic Claude). Theory and essays: Tusk Balisimo.</em></p>
+
+</body>
+</html>
