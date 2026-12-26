@@ -157,6 +157,8 @@ Solving with c(2)=1 and c(3)=0.6495: <strong>L_switch = 1/(c(2)+c(3)) = 1/1.6495
 
 <h4>C. J Factor Decomposition</h4>
 <p>Raw tail means from robustness_v2.json, not the 0.25-powered factors inside J.</p>
+<p>D/N here is the normalised diversity factor inside J. §3.3 reports the raw count D, so 8.512 there is 0.2660 here.</p>
+
 <table>
 <thead><tr><th>Regime</th><th>Y/(1+g)</th><th>D/N</th><th>exp(−G)</th><th>c(d)</th><th>J</th></tr></thead>
 <tbody>
@@ -192,13 +194,15 @@ Solving with c(2)=1 and c(3)=0.6495: <strong>L_switch = 1/(c(2)+c(3)) = 1/1.6495
 <tr><td>−15%</td><td>0.1027</td><td>0.00% (tie)</td><td>none</td></tr>
 <tr><td>−10%</td><td>0.1060</td><td>+3.20%</td><td>259→3, 341→2</td></tr>
 <tr><td>0%</td><td>0.1060</td><td>+3.21%</td><td>258→3, 342→2</td></tr>
+<tr><td>+10%</td><td>0.1060</td><td>+3.21%</td><td>258→3, 342→2</td></tr>
 <tr><td>+20%</td><td>0.1060</td><td>+3.14%</td><td>257→3, 343→2</td></tr>
 <tr><td>+50%</td><td>0.1055</td><td>+2.74%</td><td>255→3, 345→2</td></tr>
 </tbody>
 </table>
+<p>Intermediate biases were tested at 5% steps. The +3.20% and +3.21% figures differ only at the third decimal, from switch-timing sensitivity. The table is a sample of that sweep, not a coarser experiment.</p>
 <p><strong>Sensor noise (100 trials per σ):</strong></p>
 <table>
-<thead><tr><th>Noise σ</th><th>Win rate</th><th>Mean</th><th>Minimum Y_shock</th></tr></thead>
+<thead><tr><th>Noise σ</th><th>Win rate</th><th>Mean vs d=2</th><th>Minimum Y_shock</th></tr></thead>
 <tbody>
 <tr><td>0.05</td><td>100%</td><td>+3.17%</td><td>0.1059</td></tr>
 <tr><td>0.10</td><td>100%</td><td>+2.82%</td><td>0.1053</td></tr>
